@@ -281,6 +281,7 @@ test("keywords: structure, struct, signature and eqtype get their own tokens", (
   hasNot("val a = 1 and b = 2", "and:declarationKeyword");
   hasNot("datatype t = A and u = B", "and:declarationKeyword");
   hasNot("val f = fn x => x", "val:declarationKeyword", "fn:declarationKeyword");
+  has("val f = fn x => x", "fn:controlKeyword");
   // a lone keyword too
   has("structure", "structure:moduleKeyword");
 });

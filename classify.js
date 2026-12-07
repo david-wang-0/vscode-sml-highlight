@@ -28,7 +28,7 @@ const KEYWORD_TOKENS = new Map([
   ["sig", "moduleKeyword"], ["functor", "moduleKeyword"],
   ["eqtype", "eqtypeKeyword"],
   ["if", "controlKeyword"], ["then", "controlKeyword"], ["else", "controlKeyword"],
-  ["let", "controlKeyword"], ["in", "controlKeyword"], ["end", "controlKeyword"], ["case", "controlKeyword"], ["where", "controlKeyword"],
+  ["let", "controlKeyword"], ["in", "controlKeyword"], ["end", "controlKeyword"], ["case", "controlKeyword"], ["where", "controlKeyword"], ["fn", "controlKeyword"],
   ["fun", "declarationKeyword"],
 ]);
 // Types of the Basis top level (primitives and type constructors): `type` with defaultLibrary,
