@@ -12,7 +12,7 @@ const { lex, K } = require("./lexer.js");
 const TOKEN_TYPES = [
   "namespace", "type", "typeParameter", "function", "variable", "parameter", "property",
   "constructor", "exception", "operator", "punctuation", "typeOperator", "docTag", "commentTag",
-  "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword", "typeColon", "lambdaArrow", "paren",
+  "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword", "typeColon", "lambdaArrow",
 ];
 const TOKEN_MODIFIERS = ["declaration", "defaultLibrary"];
 
@@ -632,7 +632,6 @@ function classify(text) {
   }
   markBasisValues(text, raw, sets);
   for (const t of toks) {
-    if (t.k === K.PUNCT && (t.text === "(" || t.text === ")")) raw.push({ s: t.s, e: t.e, type: "paren", mods: 0 });
     if (t.k === K.KEYWORD && (t.text === "andalso" || t.text === "orelse")) raw.push({ s: t.s, e: t.e, type: "operator", mods: 2 });
     if (t.k === K.KEYWORD && KEYWORD_TOKENS.has(t.text)) raw.push({ s: t.s, e: t.e, type: KEYWORD_TOKENS.get(t.text), mods: 0 });
   }

@@ -77,7 +77,6 @@ without semantic-token rules colours them like the corresponding grammar tokens.
 | `moduleKeyword` | custom (`keyword`) | `keyword.other.module`, `storage.type.module` |
 | `eqtypeKeyword` | custom (`keyword`) | `keyword.other.eqtype`, `storage.type.eqtype` |
 | `controlKeyword` | custom (`keyword`) | `keyword.control` |
-| `paren` | custom (`punctuation`) | `punctuation.parenthesis` |
 | `lambdaArrow` | custom (`punctuation`) | `storage.type.function.arrow.lambda` |
 | `typeColon` | custom (`punctuation`) | `punctuation.separator.annotation` |
 | `declarationKeyword` | custom (`keyword`) | `keyword.other.fun`, `storage.type.function` |
@@ -104,9 +103,6 @@ Each qualifier's token takes the dot after it (`List.` in `List.map`), so the do
 the colour of the module it follows.
 
 ## Colours
-
-VS Code's bracket pair colorization draws over semantic tokens, so a colour for `paren` only
-shows with `"[sml]": { "editor.bracketPairColorization.enabled": false }`.
 
 Most themes colour the standard types. To change a colour or give the custom types one
 (settings.json):
