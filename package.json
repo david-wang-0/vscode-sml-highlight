@@ -19,7 +19,8 @@
       { "id": "commentTag", "description": "TODO, FIXME, XXX, NOTE inside a comment." },
       { "id": "moduleKeyword", "superType": "keyword", "description": "The keywords structure, struct, signature, sig and functor." },
       { "id": "eqtypeKeyword", "superType": "keyword", "description": "The keyword eqtype." },
-      { "id": "controlKeyword", "superType": "keyword", "description": "The keywords if, then, else and let." }
+      { "id": "controlKeyword", "superType": "keyword", "description": "The keywords if, then, else and let." },
+      { "id": "declarationKeyword", "superType": "keyword", "description": "The keyword fun." }
     ],
     "semanticTokenScopes": [
       {
@@ -41,7 +42,8 @@
           "commentTag": ["keyword.other.todo.sml", "keyword.codetag.notation.sml"],
           "moduleKeyword": ["keyword.other.module.sml", "storage.type.module.sml"],
           "eqtypeKeyword": ["keyword.other.eqtype.sml", "storage.type.eqtype.sml"],
-          "controlKeyword": ["keyword.control.sml"]
+          "controlKeyword": ["keyword.control.sml"],
+          "declarationKeyword": ["keyword.other.fun.sml", "storage.type.function.sml"]
         }
       }
     ],

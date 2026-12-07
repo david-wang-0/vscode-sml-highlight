@@ -217,6 +217,8 @@ test("keywords: structure, struct, signature and eqtype get their own tokens", (
   has("val x = if a then b else c", "if:controlKeyword", "then:controlKeyword", "else:controlKeyword");
   has("val y = let val z = 1 in z end", "let:controlKeyword");
   hasNot("val y = let val z = 1 in z end", "in:controlKeyword", "end:controlKeyword");
+  has("fun f x = x", "fun:declarationKeyword");
+  hasNot("val f = fn x => x", "val:declarationKeyword", "fn:declarationKeyword");
   // a lone keyword too
   has("structure", "structure:moduleKeyword");
 });
@@ -293,7 +295,7 @@ test("extension: registers providers that return encoded tokens", () => {
   const custom = pkg.contributes.semanticTokenTypes.map((t) => t.id);
   const scoped = Object.keys(pkg.contributes.semanticTokenScopes[0].scopes);
   for (const t of TOKEN_TYPES) assert.ok(scoped.includes(t), `no scope for ${t}`);
-  for (const t of ["constructor", "exception", "punctuation", "typeOperator", "docTag", "commentTag", "moduleKeyword", "eqtypeKeyword", "controlKeyword"]) assert.ok(custom.includes(t), `${t} not contributed`);
+  for (const t of ["constructor", "exception", "punctuation", "typeOperator", "docTag", "commentTag", "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword"]) assert.ok(custom.includes(t), `${t} not contributed`);
 
   const text = "structure S = struct\n  fun f x = SOME x\nend\n";
   const doc = { uri: { toString: () => "file:///t.sml" }, version: 1, getText: () => text };

@@ -40,7 +40,7 @@ Plain JavaScript, no dependencies, no build step.
 
 Two kinds of keyword get a token of their own, so they can be coloured apart from the rest:
 `structure`, `struct`, `signature`, `sig` and `functor` (`moduleKeyword`), `eqtype` (`eqtypeKeyword`), and
-`if`, `then`, `else` and `let` (`controlKeyword`). Other
+`if`, `then`, `else` and `let` (`controlKeyword`), and `fun` (`declarationKeyword`). Other
 keywords, literals and comment text get no semantic token: Millet's grammar colours them.
 
 It is a state machine over a real SML lexer (nested comments, strings with escapes and
@@ -73,6 +73,7 @@ without semantic-token rules colours them like the corresponding grammar tokens.
 | `moduleKeyword` | custom (`keyword`) | `keyword.other.module`, `storage.type.module` |
 | `eqtypeKeyword` | custom (`keyword`) | `keyword.other.eqtype`, `storage.type.eqtype` |
 | `controlKeyword` | custom (`keyword`) | `keyword.control` |
+| `declarationKeyword` | custom (`keyword`) | `keyword.other.fun`, `storage.type.function` |
 
 Modifiers: `declaration` (defining occurrences), `defaultLibrary` (Basis constructors and
 exceptions). Every scope carries the `.sml` suffix in `package.json`.
@@ -110,6 +111,7 @@ Most themes colour the standard types. To change a colour or give the custom typ
       "moduleKeyword:sml": "#C586C0",
       "eqtypeKeyword:sml": { "foreground": "#4EC9B0", "bold": true },
       "controlKeyword:sml": "#C586C0",
+      "declarationKeyword:sml": "#C586C0",
       "*.declaration:sml": { "bold": true }
     }
   }
