@@ -125,7 +125,8 @@ function pass(text, toks, sets, emit) {
     if (type === "type" && !(mods & DECL) && isBasisType(t)) mods |= LIB;
     // Long identifier: qualifier parts are namespaces, the last part gets `type`.
     if (t.parts) {
-      for (let p = 0; p < t.parts.length - 1; p++) put(t.parts[p][0], t.parts[p][1], "namespace", 0);
+      // each qualifier takes the dot after it, so the dot has the qualifier's colour
+      for (let p = 0; p < t.parts.length - 1; p++) put(t.parts[p][0], t.parts[p][1] + 1, "namespace", 0);
       const last = t.parts[t.parts.length - 1];
       return put(last[0], last[1], type, mods);
     }
@@ -599,7 +600,8 @@ function markBasisValues(text, raw, sets) {
   for (const r of raw) {
     if (r.mods & 1) continue; // declarations
     if (r.type === "namespace") {
-      if (BASIS_STRUCTURES.has(text.slice(r.s, r.e)) && !sets.structs.has(text.slice(r.s, r.e))) r.mods |= 2;
+      const name = text.slice(r.s, text[r.e - 1] === "." ? r.e - 1 : r.e); // without the qualifier's dot
+      if (BASIS_STRUCTURES.has(name) && !sets.structs.has(name)) r.mods |= 2;
       continue;
     }
     if (r.type !== "function" && r.type !== "variable" && r.type !== "operator") continue;
@@ -658,7 +660,7 @@ function lexicalOnly(text, toks) {
   for (const t of toks) {
     if (t.k === K.TYVAR) raw.push({ s: t.s, e: t.e, type: "typeParameter", mods: 0 });
     else if (t.k === K.ID && t.parts) {
-      for (let p = 0; p < t.parts.length - 1; p++) raw.push({ s: t.parts[p][0], e: t.parts[p][1], type: "namespace", mods: 0 });
+      for (let p = 0; p < t.parts.length - 1; p++) raw.push({ s: t.parts[p][0], e: t.parts[p][1] + 1, type: "namespace", mods: 0 });
     } else if (t.k === K.SYM) raw.push({ s: t.s, e: t.e, type: "operator", mods: 0 });
     else if (t.k === K.RESERVED) raw.push({ s: t.s, e: t.e, type: "punctuation", mods: 0 });
   }

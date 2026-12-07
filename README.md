@@ -97,6 +97,9 @@ The extension turns semantic highlighting on for SML files
 (`"[sml]": {"editor.semanticHighlighting.enabled": true}` as a configuration default),
 whatever the theme says.
 
+Each qualifier's token takes the dot after it (`List.` in `List.map`), so the dot always has
+the colour of the module it follows.
+
 ## Colours
 
 Most themes colour the standard types. To change a colour or give the custom types one

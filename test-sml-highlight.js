@@ -104,8 +104,8 @@ test("names: structures, signatures, functors, qualifiers", () => {
   has("signature FOO = sig end", "FOO:namespace.declaration");
   has("functor Mk (X : ORD) : SET = struct open X end",
     "Mk:namespace.declaration", "X:namespace.declaration", "ORD:namespace", "SET:namespace", "X:namespace");
-  has("val y = Foo.Bar.baz 1", "Foo:namespace", "Bar:namespace", "baz:function");
-  has("val y = List.length xs", "List:namespace.defaultLibrary", "length:function.defaultLibrary");
+  has("val y = Foo.Bar.baz 1", "Foo.:namespace", "Bar.:namespace", "baz:function");
+  has("val y = List.length xs", "List.:namespace.defaultLibrary", "length:function.defaultLibrary");
   has("structure S = F (struct type t = int end)", "F:namespace", "t:type.declaration");
 });
 
@@ -166,8 +166,8 @@ test("types: datatype of, withtype, where type, sharing", () => {
     "Leaf:constructor.declaration", "Node:constructor.declaration", "tree:type", "*:typeOperator",
     "forest:type.declaration", "list:type.defaultLibrary");
   has("structure M : ORD_MAP where type Key.ord_key = string = RedBlackMapFn (K)",
-    "ORD_MAP:namespace", "Key:namespace", "ord_key:type", "string:type.defaultLibrary");
-  has("datatype t = datatype Other.t", "Other:namespace");
+    "ORD_MAP:namespace", "Key.:namespace", "ord_key:type", "string:type.defaultLibrary");
+  has("datatype t = datatype Other.t", "Other.:namespace");
   has("exception E of int * string", "int:type.defaultLibrary", "*:typeOperator", "string:type.defaultLibrary");
 });
 
@@ -213,7 +213,7 @@ test("types: Basis types carry defaultLibrary, others do not", () => {
   has("type key = int", "key:type.declaration", "int:type.defaultLibrary");
   hasNot("type key = int", "key:type.defaultLibrary");
   has("val xs : int list option ref = r", "list:type.defaultLibrary", "option:type.defaultLibrary", "ref:type.defaultLibrary");
-  has("val i : TextIO.instream = s", "instream:type.defaultLibrary", "TextIO:namespace.defaultLibrary");
+  has("val i : TextIO.instream = s", "instream:type.defaultLibrary", "TextIO.:namespace.defaultLibrary");
   hasNot("val g : Graph.t = s", "t:type.defaultLibrary");
   hasNot("val k : key = s", "key:type.defaultLibrary");
   // a file's own list type is not the Basis one
@@ -228,16 +228,23 @@ test("basis values: not, operators, andalso, Basis structures and their function
     "andalso:operator.defaultLibrary", "orelse:operator.defaultLibrary", "^:operator.defaultLibrary");
   has(src, "map:function.defaultLibrary", "toString:function.defaultLibrary");
   hasNot("val y = Graph.map g z", "map:function.defaultLibrary");
-  has(src, "List:namespace.defaultLibrary", "Int:namespace.defaultLibrary");
+  has(src, "List.:namespace.defaultLibrary", "Int.:namespace.defaultLibrary");
   hasNot("val m = Int.maxInt", "maxInt:variable.defaultLibrary");
-  has("val m = Int.maxInt", "Int:namespace.defaultLibrary");
-  has("val s = TextIO.Stream.x", "TextIO:namespace.defaultLibrary");
-  hasNot("val g = Graph.empty", "Graph:namespace.defaultLibrary");
-  hasNot("structure List = struct val x = 1 end\nval y = List.x", "List:namespace.defaultLibrary");
+  has("val m = Int.maxInt", "Int.:namespace.defaultLibrary");
+  has("val s = TextIO.Stream.x", "TextIO.:namespace.defaultLibrary");
+  hasNot("val g = Graph.empty", "Graph.:namespace.defaultLibrary");
+  hasNot("structure List = struct val x = 1 end\nval y = List.x", "List.:namespace.defaultLibrary");
   // a file's own map, or a non-Basis structure's, is not the library's
   hasNot("fun map f l = l\nval y = map g z", "map:function.defaultLibrary");
   hasNot("val y = Graph.map g z", "map:function.defaultLibrary");
   hasNot("val b = 1", "=:operator.defaultLibrary");
+});
+
+// ---- dots ----
+
+test("dots: a qualifier's dot belongs to the qualifier's token", () => {
+  has("val y = List.map f xs", "List.:namespace.defaultLibrary", "map:function.defaultLibrary");
+  has("val g = A.B.c", "A.:namespace", "B.:namespace", "c:variable");
 });
 
 // ---- keyword tokens ----
