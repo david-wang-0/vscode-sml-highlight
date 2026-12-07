@@ -105,7 +105,7 @@ test("names: structures, signatures, functors, qualifiers", () => {
   has("functor Mk (X : ORD) : SET = struct open X end",
     "Mk:namespace.declaration", "X:namespace.declaration", "ORD:namespace", "SET:namespace", "X:namespace");
   has("val y = Foo.Bar.baz 1", "Foo:namespace", "Bar:namespace", "baz:function");
-  has("val y = List.length xs", "List:namespace.defaultLibrary", "length:function");
+  has("val y = List.length xs", "List:namespace.defaultLibrary", "length:function.defaultLibrary");
   has("structure S = F (struct type t = int end)", "F:namespace", "t:type.declaration");
 });
 
@@ -222,12 +222,12 @@ test("types: Basis types carry defaultLibrary, others do not", () => {
 
 // ---- Basis values ----
 
-test("basis values: not, operators, andalso get defaultLibrary; qualified names do not", () => {
+test("basis values: not, operators, andalso, Basis structures and their functions get defaultLibrary; their values do not", () => {
   const src = "val b = not (x + y = 2) andalso a orelse c\nval s = List.map f xs ^ Int.toString 3";
   has(src, "not:function.defaultLibrary", "+:operator.defaultLibrary", "=:operator.defaultLibrary",
-    "andalso:operator.defaultLibrary", "orelse:operator.defaultLibrary", "^:operator.defaultLibrary",
-    "map:function", "toString:function");
-  hasNot(src, "map:function.defaultLibrary", "toString:function.defaultLibrary");
+    "andalso:operator.defaultLibrary", "orelse:operator.defaultLibrary", "^:operator.defaultLibrary");
+  has(src, "map:function.defaultLibrary", "toString:function.defaultLibrary");
+  hasNot("val y = Graph.map g z", "map:function.defaultLibrary");
   has(src, "List:namespace.defaultLibrary", "Int:namespace.defaultLibrary");
   hasNot("val m = Int.maxInt", "maxInt:variable.defaultLibrary");
   has("val m = Int.maxInt", "Int:namespace.defaultLibrary");

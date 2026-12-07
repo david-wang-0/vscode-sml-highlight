@@ -593,8 +593,8 @@ function pass(text, toks, sets, emit) {
 }
 
 // Uses of top-level Basis values (not, +, print, …) get the defaultLibrary modifier, unless the
-// file binds the name, and so do Basis structure names (the List of List.map). The names
-// qualified by them (map, maxInt) are not marked.
+// file binds the name, and so do Basis structure names (the List of List.map) and the
+// functions qualified by them (map); values qualified by them (maxInt) are not marked.
 function markBasisValues(text, raw, sets) {
   for (const r of raw) {
     if (r.mods & 1) continue; // declarations
@@ -604,7 +604,13 @@ function markBasisValues(text, raw, sets) {
     }
     if (r.type !== "function" && r.type !== "variable" && r.type !== "operator") continue;
     const name = text.slice(r.s, r.e);
-    if (text[r.s - 1] === ".") continue; // qualified
+    if (text[r.s - 1] === ".") {
+      // qualified: a function of a Basis structure (List.map) is marked, a value (Int.maxInt) not
+      let q = r.s - 1;
+      while (q > 0 && /[A-Za-z0-9_']/.test(text[q - 1])) q--;
+      if (r.type === "function" && BASIS_STRUCTURES.has(text.slice(q, r.s - 1))) r.mods |= 2;
+      continue;
+    }
     if (BASIS_VALUES.has(name) && !sets.funs.has(name) && !sets.binders.has(name) && !sets.infixes.has(name)) r.mods |= 2;
   }
 }

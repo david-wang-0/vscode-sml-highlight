@@ -43,8 +43,8 @@ Two kinds of keyword get a token of their own, so they can be coloured apart fro
 `if`, `then`, `else`, `let`, `in`, `end`, `case`, the `of` of a `case` and `where` (`controlKeyword`), and `fun` with the `and` that joins its mutually recursive functions (`declarationKeyword`). Uses of top-level Basis values (`not`, `+`, `=` as equality, `print`, `!`, `:=`) carry the
 `defaultLibrary` modifier, as do `andalso` and `orelse` (as `operator`), unless the file binds
 the name itself, and so do Basis structure names (the `List` of `List.map`, `Int`, `TextIO`)
-unless the file declares a structure of that name. The names they qualify (`map`, `maxInt`) are
-not marked. Other
+unless the file declares a structure of that name, and the functions they qualify (`map` in
+`List.map`); values they qualify (`Int.maxInt`) are not marked. Other
 keywords, literals and comment text get no semantic token: Millet's grammar colours them.
 
 It is a state machine over a real SML lexer (nested comments, strings with escapes and
