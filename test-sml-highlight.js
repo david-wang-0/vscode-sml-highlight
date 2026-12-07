@@ -154,7 +154,7 @@ test("names: record labels and selectors", () => {
 
 test("types: annotations and specs", () => {
   has("val f : int list -> 'a option = g",
-    "f:function.declaration", "int:type.defaultLibrary", "list:type", "->:typeOperator", "'a:typeParameter", "option:type");
+    "f:function.declaration", "int:type.defaultLibrary", "list:type.defaultLibrary", "->:typeOperator", "'a:typeParameter", "option:type.defaultLibrary");
   has("fun h (x : int * real) : bool = true", "int:type.defaultLibrary", "*:typeOperator", "real:type.defaultLibrary", "bool:type.defaultLibrary", "x:parameter.declaration");
   has("signature S = sig val size : t -> int\n type t\n eqtype u end",
     "size:function.declaration", "t:type", "int:type.defaultLibrary", "t:type.declaration", "u:type.declaration");
@@ -164,7 +164,7 @@ test("types: annotations and specs", () => {
 test("types: datatype of, withtype, where type, sharing", () => {
   has("datatype 'a tree = Leaf | Node of 'a tree * 'a * 'a tree withtype forest = int tree list",
     "Leaf:constructor.declaration", "Node:constructor.declaration", "tree:type", "*:typeOperator",
-    "forest:type.declaration", "list:type");
+    "forest:type.declaration", "list:type.defaultLibrary");
   has("structure M : ORD_MAP where type Key.ord_key = string = RedBlackMapFn (K)",
     "ORD_MAP:namespace", "Key:namespace", "ord_key:type", "string:type.defaultLibrary");
   has("datatype t = datatype Other.t", "Other:namespace");
@@ -208,10 +208,16 @@ test("comments: doc marker, contract labels, TODO tags", () => {
 
 // ---- primitive types ----
 
-test("types: primitives carry defaultLibrary, others do not", () => {
-  has("val f : int * string -> Word8.word list", "int:type.defaultLibrary", "string:type.defaultLibrary", "word:type.defaultLibrary", "list:type");
+test("types: Basis types carry defaultLibrary, others do not", () => {
+  has("val f : int * string -> Word8.word list", "int:type.defaultLibrary", "string:type.defaultLibrary", "word:type.defaultLibrary", "list:type.defaultLibrary");
   has("type key = int", "key:type.declaration", "int:type.defaultLibrary");
   hasNot("type key = int", "key:type.defaultLibrary");
+  has("val xs : int list option ref = r", "list:type.defaultLibrary", "option:type.defaultLibrary", "ref:type.defaultLibrary");
+  has("val i : TextIO.instream = s", "instream:type.defaultLibrary", "TextIO:namespace");
+  hasNot("val g : Graph.t = s", "t:type.defaultLibrary");
+  hasNot("val k : key = s", "key:type.defaultLibrary");
+  // a file's own list type is not the Basis one
+  hasNot("datatype 'a list = N | C of 'a\nval x : int list = N", "list:type.defaultLibrary");
 });
 
 // ---- Basis values ----

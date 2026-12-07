@@ -60,7 +60,7 @@ without semantic-token rules colours them like the corresponding grammar tokens.
 | Token type | Standard or custom (super type) | TextMate scopes |
 |---|---|---|
 | `namespace` | standard | `entity.name.namespace`, `entity.name.type.module` |
-| `type` (primitive types `int`, `word`, `real`, `char`, `string`, `bool`, `unit`, `exn`, `substring`, `order` also `defaultLibrary`) | standard | `entity.name.type`, `support.type` |
+| `type` (Basis types also `defaultLibrary`: `int`, `word`, `real`, `char`, `string`, `bool`, `unit`, `exn`, `substring`, `order`, `list`, `option`, `array`, `vector`, `ref` unless the file declares the name, and any type qualified by a Basis structure, e.g. `TextIO.instream`) | standard | `entity.name.type`, `support.type` |
 | `typeParameter` | standard | `entity.name.type.parameter` |
 | `function` | standard | `entity.name.function` |
 | `variable` | standard | `variable.other.readwrite` |

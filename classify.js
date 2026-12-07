@@ -31,8 +31,12 @@ const KEYWORD_TOKENS = new Map([
   ["let", "controlKeyword"], ["in", "controlKeyword"], ["end", "controlKeyword"], ["case", "controlKeyword"], ["where", "controlKeyword"],
   ["fun", "declarationKeyword"],
 ]);
-// Primitive types of the Basis (also as Int64.int, Word8.word, …): `type` with defaultLibrary.
-const PRIMITIVE_TYPES = new Set(["int", "word", "real", "char", "string", "bool", "unit", "exn", "substring", "order"]);
+// Types of the Basis top level (primitives and type constructors): `type` with defaultLibrary,
+// as is any type qualified by a Basis structure (Int64.int, TextIO.instream, Time.time).
+const BASIS_TYPES = new Set([
+  "int", "word", "real", "char", "string", "bool", "unit", "exn", "substring", "order",
+  "list", "option", "array", "vector", "ref",
+]);
 // Values of the Basis top-level environment and the Basis structures: their uses get
 // defaultLibrary (unless the file binds the name itself). andalso and orelse join them.
 const BASIS_VALUES = new Set([
@@ -118,7 +122,7 @@ function pass(text, toks, sets, emit) {
     return out.length - 1;
   }
   function putWord(t, type, mods) {
-    if (type === "type" && !(mods & DECL) && PRIMITIVE_TYPES.has(lastName(t))) mods |= LIB;
+    if (type === "type" && !(mods & DECL) && isBasisType(t)) mods |= LIB;
     // Long identifier: qualifier parts are namespaces, the last part gets `type`.
     if (t.parts) {
       for (let p = 0; p < t.parts.length - 1; p++) put(t.parts[p][0], t.parts[p][1], "namespace", 0);
@@ -126,6 +130,11 @@ function pass(text, toks, sets, emit) {
       return put(last[0], last[1], type, mods);
     }
     return put(t.s, t.e, type, mods);
+  }
+  function isBasisType(t) {
+    if (!t.parts) return BASIS_TYPES.has(t.text) && !sets.types.has(t.text);
+    const q = t.parts[t.parts.length - 2];
+    return BASIS_STRUCTURES.has(text.slice(q[0], q[1]));
   }
   function lastName(t) {
     if (!t.parts) return t.text;
@@ -439,7 +448,7 @@ function pass(text, toks, sets, emit) {
       case M.TYPEHEAD:
         if (isWord && !st.named) {
           st.named = true;
-          putWord(t, "type", st.decl ? DECL : 0);
+          if (st.decl) sets.types.add(lastName(t)); putWord(t, "type", st.decl ? DECL : 0);
           continue;
         }
         if (r === "=") {
@@ -608,7 +617,7 @@ function classify(text) {
   if (typeof text !== "string" || text.length === 0) return [];
   let toks;
   try { toks = lex(text); } catch (_) { return []; }
-  const sets = { cons: new Set(), exns: new Set(), infixes: new Set(), funs: new Set(), binders: new Set() };
+  const sets = { cons: new Set(), exns: new Set(), infixes: new Set(), funs: new Set(), binders: new Set(), types: new Set() };
   let raw = [];
   try {
     pass(text, toks, sets, null);       // collect what the file declares
