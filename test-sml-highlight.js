@@ -105,7 +105,7 @@ test("names: structures, signatures, functors, qualifiers", () => {
   has("functor Mk (X : ORD) : SET = struct open X end",
     "Mk:namespace.declaration", "X:namespace.declaration", "ORD:namespace", "SET:namespace", "X:namespace");
   has("val y = Foo.Bar.baz 1", "Foo:namespace", "Bar:namespace", "baz:function");
-  has("val y = List.length xs", "List:namespace", "length:function");
+  has("val y = List.length xs", "List:namespace", "length:function.defaultLibrary");
   has("structure S = F (struct type t = int end)", "F:namespace", "t:type.declaration");
 });
 
@@ -175,7 +175,7 @@ test("types: the type ends at its delimiter", () => {
   // `y` after the closing paren is a parameter again, not a type
   has("fun f (x : int) y = y", "int:type.defaultLibrary", "y:parameter.declaration");
   // `=` ends the return type; `*` after it is multiplication again
-  has("fun sq (x : int) : int = x * x", "*:operator");
+  has("fun sq (x : int) : int = x * x", "*:operator.defaultLibrary");
   has("val p = (1 : int, 2)", "int:type.defaultLibrary");
   // case expression after a constraint
   has("val r = (e : int) handle E => 0", "E:exception");
@@ -184,12 +184,12 @@ test("types: the type ends at its delimiter", () => {
 // ---- goal 3: punctuation against operators ----
 
 test("punctuation vs operators", () => {
-  has("val x = a = b", "=:punctuation", "=:operator");
-  has("val y = a div b mod c o d before e", "div:operator", "mod:operator", "o:operator", "before:operator");
+  has("val x = a = b", "=:punctuation", "=:operator.defaultLibrary");
+  has("val y = a div b mod c o d before e", "div:operator.defaultLibrary", "mod:operator.defaultLibrary", "o:operator.defaultLibrary", "before:operator.defaultLibrary");
   has("infix 4 <+> andThen\nval z = a <+> b andThen c", "<+>:operator.declaration", "andThen:operator.declaration",
     "<+>:operator", "andThen:operator");
   has("fn x => x | _ => 0", "=>:punctuation", "|:punctuation", "_:punctuation");
-  has("val r = x + y - z := w", "+:operator", "-:operator", ":=:operator");
+  has("val r = x + y - z := w", "+:operator.defaultLibrary", "-:operator.defaultLibrary", ":=:operator.defaultLibrary");
   has("val n = #lab {lab = 1, ...}", "#:punctuation", "...:punctuation");
   const names = tagged("val f : a -> b = g").filter((t) => t.startsWith("->:"));
   assert.deepStrictEqual(names, ["->:typeOperator"]);
@@ -212,6 +212,20 @@ test("types: primitives carry defaultLibrary, others do not", () => {
   has("val f : int * string -> Word8.word list", "int:type.defaultLibrary", "string:type.defaultLibrary", "word:type.defaultLibrary", "list:type");
   has("type key = int", "key:type.declaration", "int:type.defaultLibrary");
   hasNot("type key = int", "key:type.defaultLibrary");
+});
+
+// ---- Basis values ----
+
+test("basis values: not, operators, andalso, qualified Basis names get defaultLibrary", () => {
+  const src = "val b = not (x + y = 2) andalso a orelse c\nval s = List.map f xs ^ Int.toString 3";
+  has(src, "not:function.defaultLibrary", "+:operator.defaultLibrary", "=:operator.defaultLibrary",
+    "andalso:operator.defaultLibrary", "orelse:operator.defaultLibrary", "^:operator.defaultLibrary",
+    "map:function.defaultLibrary", "toString:function.defaultLibrary", "List:namespace");
+  hasNot(src, "List:namespace.defaultLibrary", ".:operator.defaultLibrary");
+  // a file's own map, or a non-Basis structure's, is not the library's
+  hasNot("fun map f l = l\nval y = map g z", "map:function.defaultLibrary");
+  hasNot("val y = Graph.map g z", "map:function.defaultLibrary");
+  hasNot("val b = 1", "=:operator.defaultLibrary");
 });
 
 // ---- keyword tokens ----

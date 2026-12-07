@@ -33,6 +33,23 @@ const KEYWORD_TOKENS = new Map([
 ]);
 // Primitive types of the Basis (also as Int64.int, Word8.word, …): `type` with defaultLibrary.
 const PRIMITIVE_TYPES = new Set(["int", "word", "real", "char", "string", "bool", "unit", "exn", "substring", "order"]);
+// Values of the Basis top-level environment and the Basis structures: their uses get
+// defaultLibrary (unless the file binds the name itself). andalso and orelse join them.
+const BASIS_VALUES = new Set([
+  "!", ":=", "@", "^", "*", "/", "+", "-", "<", ">", "<=", ">=", "=", "<>", "~",
+  "abs", "app", "before", "ceil", "chr", "concat", "div", "exnMessage", "exnName", "explode",
+  "floor", "foldl", "foldr", "getOpt", "hd", "ignore", "implode", "isSome", "length", "map",
+  "mod", "not", "null", "o", "ord", "print", "real", "rev", "round", "size", "str",
+  "substring", "tl", "trunc", "use", "valOf", "vector",
+]);
+const BASIS_STRUCTURES = new Set([
+  "Array", "Array2", "ArraySlice", "BinIO", "Bool", "Byte", "Char", "CharArray", "CharArraySlice",
+  "CharVector", "CharVectorSlice", "CommandLine", "Date", "General", "IEEEReal", "Int", "Int8",
+  "Int16", "Int32", "Int63", "Int64", "IntInf", "LargeInt", "LargeReal", "LargeWord", "List",
+  "ListPair", "Math", "OS", "Option", "Position", "Real", "Real32", "Real64", "String",
+  "StringCvt", "Substring", "TextIO", "Time", "Timer", "Vector", "VectorSlice", "Word", "Word8",
+  "Word16", "Word32", "Word63", "Word64",
+]);
 const BASIS_INFIXES = new Set(["div", "mod", "o", "before"]);
 
 // Modes of the state machine.
@@ -566,6 +583,26 @@ function pass(text, toks, sets, emit) {
   }
 }
 
+// Uses of Basis values (not, +, print, List.map, …) get the defaultLibrary modifier: an
+// unqualified name unless the file binds it, a qualified one when its structure is a Basis
+// structure. Only the name is marked; the dot and the qualifier keep their tokens.
+function markBasisValues(text, raw, sets) {
+  for (const r of raw) {
+    if (r.mods & 1) continue; // declarations
+    if (r.type !== "function" && r.type !== "variable" && r.type !== "operator") continue;
+    const name = text.slice(r.s, r.e);
+    let lib;
+    if (text[r.s - 1] === ".") {
+      let q = r.s - 1;
+      while (q > 0 && /[A-Za-z0-9_']/.test(text[q - 1])) q--;
+      lib = BASIS_STRUCTURES.has(text.slice(q, r.s - 1));
+    } else {
+      lib = BASIS_VALUES.has(name) && !sets.funs.has(name) && !sets.binders.has(name) && !sets.infixes.has(name);
+    }
+    if (lib) r.mods |= 2;
+  }
+}
+
 // classify(text) → [{ line, startChar, length, type, modifiers }], sorted, non-overlapping.
 function classify(text) {
   if (typeof text !== "string" || text.length === 0) return [];
@@ -579,7 +616,9 @@ function classify(text) {
   } catch (_) {
     raw = lexicalOnly(text, toks);      // never fail: fall back to spelling alone
   }
+  markBasisValues(text, raw, sets);
   for (const t of toks) {
+    if (t.k === K.KEYWORD && (t.text === "andalso" || t.text === "orelse")) raw.push({ s: t.s, e: t.e, type: "operator", mods: 2 });
     if (t.k === K.KEYWORD && KEYWORD_TOKENS.has(t.text)) raw.push({ s: t.s, e: t.e, type: KEYWORD_TOKENS.get(t.text), mods: 0 });
   }
   raw.sort((a, b) => a.s - b.s);
