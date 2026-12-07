@@ -28,7 +28,7 @@ const KEYWORD_TOKENS = new Map([
   ["sig", "moduleKeyword"], ["functor", "moduleKeyword"],
   ["eqtype", "eqtypeKeyword"],
   ["if", "controlKeyword"], ["then", "controlKeyword"], ["else", "controlKeyword"],
-  ["let", "controlKeyword"], ["in", "controlKeyword"],
+  ["let", "controlKeyword"], ["in", "controlKeyword"], ["end", "controlKeyword"],
   ["fun", "declarationKeyword"],
 ]);
 const BASIS_INFIXES = new Set(["div", "mod", "o", "before"]);
@@ -229,7 +229,7 @@ function pass(text, toks, sets, emit) {
         const d = declKind[depth];
         clearAt();
         if (d === "val") st = { mode: M.VALPAT, base: depth, binders: 0, first: -1 };
-        else if (d === "fun") st = { mode: M.FUNNAME, base: depth };
+        else if (d === "fun") { put(t.s, t.e, "declarationKeyword", 0); st = { mode: M.FUNNAME, base: depth }; } // coloured like fun
         else if (d === "type") st = { mode: M.TYPEHEAD, base: depth, data: false, decl: true, named: false };
         else if (d === "datatype") st = { mode: M.TYPEHEAD, base: depth, data: true, decl: true, named: false };
         else if (d === "exception") st = { mode: M.EXNDECL, base: depth };
