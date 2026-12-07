@@ -1,0 +1,46 @@
+{
+  "name": "sml-highlight",
+  "displayName": "SML semantic highlighting",
+  "description": "Context-aware semantic highlighting for Standard ML on top of Millet's grammar: modules, constructors, exceptions, types and type positions, declarations, reserved punctuation against operators, doc-comment tags.",
+  "version": "0.1.0",
+  "publisher": "david-wang-0",
+  "private": true,
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:sml"],
+  "scripts": { "test": "node test-sml-highlight.js" },
+  "contributes": {
+    "semanticTokenTypes": [
+      { "id": "constructor", "superType": "enumMember", "description": "A datatype constructor (SOME, Leaf, true, ::)." },
+      { "id": "exception", "superType": "class", "description": "An exception name." },
+      { "id": "punctuation", "description": "Reserved punctuation: = in bindings, |, =>, ->, :, :>, #, _, ..." },
+      { "id": "typeOperator", "superType": "operator", "description": "-> and * inside a type." },
+      { "id": "docTag", "description": "The (*! doc-comment marker and Requires: / Ensures: labels." },
+      { "id": "commentTag", "description": "TODO, FIXME, XXX, NOTE inside a comment." }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "sml",
+        "scopes": {
+          "namespace": ["entity.name.namespace.sml", "entity.name.type.module.sml"],
+          "type": ["entity.name.type.sml", "support.type.sml"],
+          "typeParameter": ["entity.name.type.parameter.sml"],
+          "function": ["entity.name.function.sml"],
+          "variable": ["variable.other.readwrite.sml"],
+          "parameter": ["variable.parameter.sml"],
+          "property": ["variable.other.property.sml"],
+          "constructor": ["variable.other.enummember.sml", "constant.other.sml"],
+          "exception": ["entity.name.type.class.exception.sml", "support.class.sml"],
+          "operator": ["keyword.operator.sml"],
+          "punctuation": ["punctuation.separator.sml"],
+          "typeOperator": ["keyword.operator.type.sml", "storage.type.function.arrow.sml"],
+          "docTag": ["storage.type.class.jsdoc.sml", "storage.type.class.doc.sml"],
+          "commentTag": ["keyword.other.todo.sml", "keyword.codetag.notation.sml"]
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "[sml]": { "editor.semanticHighlighting.enabled": true }
+    }
+  }
+}
