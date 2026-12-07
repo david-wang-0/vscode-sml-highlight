@@ -219,6 +219,8 @@ test("keywords: structure, struct, signature and eqtype get their own tokens", (
   has("val y = let val z = 1 in z end", "in:controlKeyword");
   has("val y = let val z = 1 in z end", "end:controlKeyword");
   has("structure A = struct end", "end:controlKeyword");
+  has("val v = case x of SOME y => y | NONE => 0", "case:controlKeyword", "of:controlKeyword");
+  hasNot("datatype t = A of int", "of:controlKeyword");
   has("fun f x = x", "fun:declarationKeyword");
   has("fun f x = g x and g y = y", "and:declarationKeyword");
   hasNot("val a = 1 and b = 2", "and:declarationKeyword");

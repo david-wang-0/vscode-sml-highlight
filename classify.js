@@ -28,7 +28,7 @@ const KEYWORD_TOKENS = new Map([
   ["sig", "moduleKeyword"], ["functor", "moduleKeyword"],
   ["eqtype", "eqtypeKeyword"],
   ["if", "controlKeyword"], ["then", "controlKeyword"], ["else", "controlKeyword"],
-  ["let", "controlKeyword"], ["in", "controlKeyword"], ["end", "controlKeyword"],
+  ["let", "controlKeyword"], ["in", "controlKeyword"], ["end", "controlKeyword"], ["case", "controlKeyword"],
   ["fun", "declarationKeyword"],
 ]);
 const BASIS_INFIXES = new Set(["div", "mod", "o", "before"]);
@@ -242,6 +242,7 @@ function pass(text, toks, sets, emit) {
       case "of":
         if (pendingCase[depth] > 0) {
           pendingCase[depth]--; matchKind[depth] = "case";
+          put(t.s, t.e, "controlKeyword", 0); // the of of a case, coloured like case
           st = { mode: M.MATCHPAT, base: depth, kind: "case" };
         } else st = { mode: M.EXPR, base: depth };
         return;

@@ -19,7 +19,7 @@
       { "id": "commentTag", "description": "TODO, FIXME, XXX, NOTE inside a comment." },
       { "id": "moduleKeyword", "superType": "keyword", "description": "The keywords structure, struct, signature, sig and functor." },
       { "id": "eqtypeKeyword", "superType": "keyword", "description": "The keyword eqtype." },
-      { "id": "controlKeyword", "superType": "keyword", "description": "The keywords if, then, else, let, in and end." },
+      { "id": "controlKeyword", "superType": "keyword", "description": "The keywords if, then, else, let, in, end, case and the of of a case." },
       { "id": "declarationKeyword", "superType": "keyword", "description": "The keyword fun, and the and between mutually recursive functions." }
     ],
     "semanticTokenScopes": [
