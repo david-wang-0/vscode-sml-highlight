@@ -18,7 +18,8 @@
       { "id": "docTag", "description": "The (*! doc-comment marker and Requires: / Ensures: labels." },
       { "id": "commentTag", "description": "TODO, FIXME, XXX, NOTE inside a comment." },
       { "id": "moduleKeyword", "superType": "keyword", "description": "The keywords structure, struct and signature." },
-      { "id": "eqtypeKeyword", "superType": "keyword", "description": "The keyword eqtype." }
+      { "id": "eqtypeKeyword", "superType": "keyword", "description": "The keyword eqtype." },
+      { "id": "controlKeyword", "superType": "keyword", "description": "The keywords if, then, else and let." }
     ],
     "semanticTokenScopes": [
       {
@@ -39,7 +40,8 @@
           "docTag": ["storage.type.class.jsdoc.sml", "storage.type.class.doc.sml"],
           "commentTag": ["keyword.other.todo.sml", "keyword.codetag.notation.sml"],
           "moduleKeyword": ["keyword.other.module.sml", "storage.type.module.sml"],
-          "eqtypeKeyword": ["keyword.other.eqtype.sml", "storage.type.eqtype.sml"]
+          "eqtypeKeyword": ["keyword.other.eqtype.sml", "storage.type.eqtype.sml"],
+          "controlKeyword": ["keyword.control.sml"]
         }
       }
     ],

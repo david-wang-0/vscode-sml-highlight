@@ -12,7 +12,7 @@ const { lex, K } = require("./lexer.js");
 const TOKEN_TYPES = [
   "namespace", "type", "typeParameter", "function", "variable", "parameter", "property",
   "constructor", "exception", "operator", "punctuation", "typeOperator", "docTag", "commentTag",
-  "moduleKeyword", "eqtypeKeyword",
+  "moduleKeyword", "eqtypeKeyword", "controlKeyword",
 ];
 const TOKEN_MODIFIERS = ["declaration", "defaultLibrary"];
 
@@ -26,6 +26,8 @@ const BASIS_EXCEPTIONS = new Set([
 const KEYWORD_TOKENS = new Map([
   ["structure", "moduleKeyword"], ["struct", "moduleKeyword"], ["signature", "moduleKeyword"],
   ["eqtype", "eqtypeKeyword"],
+  ["if", "controlKeyword"], ["then", "controlKeyword"], ["else", "controlKeyword"],
+  ["let", "controlKeyword"],
 ]);
 const BASIS_INFIXES = new Set(["div", "mod", "o", "before"]);
 
