@@ -253,6 +253,14 @@ test("colons: a type annotation's : is typeColon, a signature ascription's stays
   has("structure A :> S = B", ":>:punctuation");
 });
 
+// ---- parentheses ----
+
+test("parens: ( and ) get paren, comments and other brackets do not", () => {
+  has("val x = f (g (1, 2)) ()", "(:paren", "):paren");
+  hasNot("val l = [1] (* c *)", "(:paren", "[:paren");
+  assert.strictEqual(tagged("val x = (f (g ()))").filter((t) => t.endsWith(":paren")).length, 6);
+});
+
 // ---- dots ----
 
 test("dots: a qualifier's dot belongs to the qualifier's token", () => {
@@ -363,7 +371,7 @@ test("extension: registers providers that return encoded tokens", () => {
   const custom = pkg.contributes.semanticTokenTypes.map((t) => t.id);
   const scoped = Object.keys(pkg.contributes.semanticTokenScopes[0].scopes);
   for (const t of TOKEN_TYPES) assert.ok(scoped.includes(t), `no scope for ${t}`);
-  for (const t of ["constructor", "exception", "punctuation", "typeOperator", "typeColon", "lambdaArrow", "docTag", "commentTag", "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword"]) assert.ok(custom.includes(t), `${t} not contributed`);
+  for (const t of ["constructor", "exception", "punctuation", "typeOperator", "typeColon", "lambdaArrow", "paren", "docTag", "commentTag", "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword"]) assert.ok(custom.includes(t), `${t} not contributed`);
 
   const text = "structure S = struct\n  fun f x = SOME x\nend\n";
   const doc = { uri: { toString: () => "file:///t.sml" }, version: 1, getText: () => text };
