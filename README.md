@@ -39,7 +39,7 @@ Plain JavaScript, no dependencies, no build step.
    `commentTag`. The rest of a comment gets no token and keeps Millet's comment colour.
 
 Two kinds of keyword get a token of their own, so they can be coloured apart from the rest:
-`structure`, `struct` and `signature` (`moduleKeyword`), `eqtype` (`eqtypeKeyword`), and
+`structure`, `struct`, `signature`, `sig` and `functor` (`moduleKeyword`), `eqtype` (`eqtypeKeyword`), and
 `if`, `then`, `else` and `let` (`controlKeyword`). Other
 keywords, literals and comment text get no semantic token: Millet's grammar colours them.
 

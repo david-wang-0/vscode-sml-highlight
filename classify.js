@@ -25,6 +25,7 @@ const BASIS_EXCEPTIONS = new Set([
 // Keywords that get a token of their own (all other keywords keep Millet's colour).
 const KEYWORD_TOKENS = new Map([
   ["structure", "moduleKeyword"], ["struct", "moduleKeyword"], ["signature", "moduleKeyword"],
+  ["sig", "moduleKeyword"], ["functor", "moduleKeyword"],
   ["eqtype", "eqtypeKeyword"],
   ["if", "controlKeyword"], ["then", "controlKeyword"], ["else", "controlKeyword"],
   ["let", "controlKeyword"],

@@ -211,7 +211,9 @@ test("comments: doc marker, contract labels, TODO tags", () => {
 test("keywords: structure, struct, signature and eqtype get their own tokens", () => {
   const src = "signature S = sig eqtype t type u end\nstructure A :> S = struct type t = int type u = t end";
   has(src, "signature:moduleKeyword", "structure:moduleKeyword", "struct:moduleKeyword", "eqtype:eqtypeKeyword");
-  hasNot(src, "sig:moduleKeyword", "type:moduleKeyword", "end:moduleKeyword");
+  has(src, "sig:moduleKeyword");
+  has("functor F (X : S) = struct end", "functor:moduleKeyword");
+  hasNot(src, "type:moduleKeyword", "end:moduleKeyword");
   has("val x = if a then b else c", "if:controlKeyword", "then:controlKeyword", "else:controlKeyword");
   has("val y = let val z = 1 in z end", "let:controlKeyword");
   hasNot("val y = let val z = 1 in z end", "in:controlKeyword", "end:controlKeyword");

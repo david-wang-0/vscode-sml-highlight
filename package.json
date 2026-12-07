@@ -17,7 +17,7 @@
       { "id": "typeOperator", "superType": "operator", "description": "-> and * inside a type." },
       { "id": "docTag", "description": "The (*! doc-comment marker and Requires: / Ensures: labels." },
       { "id": "commentTag", "description": "TODO, FIXME, XXX, NOTE inside a comment." },
-      { "id": "moduleKeyword", "superType": "keyword", "description": "The keywords structure, struct and signature." },
+      { "id": "moduleKeyword", "superType": "keyword", "description": "The keywords structure, struct, signature, sig and functor." },
       { "id": "eqtypeKeyword", "superType": "keyword", "description": "The keyword eqtype." },
       { "id": "controlKeyword", "superType": "keyword", "description": "The keywords if, then, else and let." }
     ],
