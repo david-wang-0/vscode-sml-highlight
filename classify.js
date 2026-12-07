@@ -500,7 +500,7 @@ function pass(text, toks, sets, emit) {
         if (isWord) { putWord(t, "exception", 0); st = { mode: M.EXPR, base: depth }; continue; }
         break;
       case M.STRNAME:
-        if (isWord) { put(t.s, t.e, "namespace", DECL); st = { mode: M.STRAFTER, base: st.base, kind: st.kind }; continue; }
+        if (isWord) { sets.structs.add(t.text); put(t.s, t.e, "namespace", DECL); st = { mode: M.STRAFTER, base: st.base, kind: st.kind }; continue; }
         break;
       case M.STRAFTER:
         if (t.k === K.PUNCT && (t.text === "(" || t.text === ")")) { bracket(t); continue; }
@@ -593,10 +593,15 @@ function pass(text, toks, sets, emit) {
 }
 
 // Uses of top-level Basis values (not, +, print, …) get the defaultLibrary modifier, unless the
-// file binds the name. Qualified names (List.map, Int.maxInt) are not marked.
+// file binds the name, and so do Basis structure names (the List of List.map). The names
+// qualified by them (map, maxInt) are not marked.
 function markBasisValues(text, raw, sets) {
   for (const r of raw) {
     if (r.mods & 1) continue; // declarations
+    if (r.type === "namespace") {
+      if (BASIS_STRUCTURES.has(text.slice(r.s, r.e)) && !sets.structs.has(text.slice(r.s, r.e))) r.mods |= 2;
+      continue;
+    }
     if (r.type !== "function" && r.type !== "variable" && r.type !== "operator") continue;
     const name = text.slice(r.s, r.e);
     if (text[r.s - 1] === ".") continue; // qualified
@@ -609,7 +614,7 @@ function classify(text) {
   if (typeof text !== "string" || text.length === 0) return [];
   let toks;
   try { toks = lex(text); } catch (_) { return []; }
-  const sets = { cons: new Set(), exns: new Set(), infixes: new Set(), funs: new Set(), binders: new Set(), types: new Set() };
+  const sets = { cons: new Set(), exns: new Set(), infixes: new Set(), funs: new Set(), binders: new Set(), types: new Set(), structs: new Set() };
   let raw = [];
   try {
     pass(text, toks, sets, null);       // collect what the file declares

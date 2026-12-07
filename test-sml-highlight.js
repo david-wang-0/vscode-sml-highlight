@@ -105,7 +105,7 @@ test("names: structures, signatures, functors, qualifiers", () => {
   has("functor Mk (X : ORD) : SET = struct open X end",
     "Mk:namespace.declaration", "X:namespace.declaration", "ORD:namespace", "SET:namespace", "X:namespace");
   has("val y = Foo.Bar.baz 1", "Foo:namespace", "Bar:namespace", "baz:function");
-  has("val y = List.length xs", "List:namespace", "length:function");
+  has("val y = List.length xs", "List:namespace.defaultLibrary", "length:function");
   has("structure S = F (struct type t = int end)", "F:namespace", "t:type.declaration");
 });
 
@@ -213,7 +213,7 @@ test("types: Basis types carry defaultLibrary, others do not", () => {
   has("type key = int", "key:type.declaration", "int:type.defaultLibrary");
   hasNot("type key = int", "key:type.defaultLibrary");
   has("val xs : int list option ref = r", "list:type.defaultLibrary", "option:type.defaultLibrary", "ref:type.defaultLibrary");
-  has("val i : TextIO.instream = s", "instream:type.defaultLibrary", "TextIO:namespace");
+  has("val i : TextIO.instream = s", "instream:type.defaultLibrary", "TextIO:namespace.defaultLibrary");
   hasNot("val g : Graph.t = s", "t:type.defaultLibrary");
   hasNot("val k : key = s", "key:type.defaultLibrary");
   // a file's own list type is not the Basis one
@@ -226,9 +226,14 @@ test("basis values: not, operators, andalso get defaultLibrary; qualified names 
   const src = "val b = not (x + y = 2) andalso a orelse c\nval s = List.map f xs ^ Int.toString 3";
   has(src, "not:function.defaultLibrary", "+:operator.defaultLibrary", "=:operator.defaultLibrary",
     "andalso:operator.defaultLibrary", "orelse:operator.defaultLibrary", "^:operator.defaultLibrary",
-    "List:namespace", "map:function", "toString:function");
-  hasNot(src, "map:function.defaultLibrary", "toString:function.defaultLibrary", "List:namespace.defaultLibrary");
+    "map:function", "toString:function");
+  hasNot(src, "map:function.defaultLibrary", "toString:function.defaultLibrary");
+  has(src, "List:namespace.defaultLibrary", "Int:namespace.defaultLibrary");
   hasNot("val m = Int.maxInt", "maxInt:variable.defaultLibrary");
+  has("val m = Int.maxInt", "Int:namespace.defaultLibrary");
+  has("val s = TextIO.Stream.x", "TextIO:namespace.defaultLibrary");
+  hasNot("val g = Graph.empty", "Graph:namespace.defaultLibrary");
+  hasNot("structure List = struct val x = 1 end\nval y = List.x", "List:namespace.defaultLibrary");
   // a file's own map, or a non-Basis structure's, is not the library's
   hasNot("fun map f l = l\nval y = map g z", "map:function.defaultLibrary");
   hasNot("val y = Graph.map g z", "map:function.defaultLibrary");
