@@ -44,8 +44,7 @@ Two kinds of keyword get a token of their own, so they can be coloured apart fro
 `defaultLibrary` modifier, as do `andalso` and `orelse` (as `operator`), unless the file binds
 the name itself, and so do Basis structure names (the `List` of `List.map`, `Int`, `TextIO`)
 unless the file declares a structure of that name, and the functions they qualify (`map` in
-`List.map`); values they qualify (`Int.maxInt`) are not marked. Other
-keywords, literals and comment text get no semantic token: Millet's grammar colours them.
+`List.map`); values they qualify (`Int.maxInt`) are not marked. Every other keyword (`val`, `type`, `datatype`, `open`, …) is `otherKeyword`. Literals and comment text get no semantic token: Millet's grammar colours them.
 
 It is a state machine over a real SML lexer (nested comments, strings with escapes and
 `\ … \` gaps, character literals, every numeric form, long identifiers, type variables), not
@@ -77,6 +76,7 @@ without semantic-token rules colours them like the corresponding grammar tokens.
 | `moduleKeyword` | custom (`keyword`) | `keyword.other.module`, `storage.type.module` |
 | `eqtypeKeyword` | custom (`keyword`) | `keyword.other.eqtype`, `storage.type.eqtype` |
 | `controlKeyword` | custom (`keyword`) | `keyword.control` |
+| `otherKeyword` | custom (`keyword`) | `keyword.other` |
 | `lambdaArrow` | custom (`punctuation`) | `storage.type.function.arrow.lambda` |
 | `typeColon` | custom (`punctuation`) | `punctuation.separator.annotation` |
 | `declarationKeyword` | custom (`keyword`) | `keyword.other.fun`, `storage.type.function` |

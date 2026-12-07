@@ -278,6 +278,10 @@ test("keywords: structure, struct, signature and eqtype get their own tokens", (
   hasNot("datatype t = A of int", "of:controlKeyword");
   has("fun f x = x", "fun:declarationKeyword");
   has("fun f x = g x and g y = y", "and:declarationKeyword");
+  hasNot("fun f x = g x and g y = y", "and:otherKeyword");
+  has("val a = 1 and b = 2", "val:otherKeyword", "and:otherKeyword");
+  has("datatype t = A of int", "datatype:otherKeyword", "of:otherKeyword");
+  hasNot("val v = case x of _ => 1", "of:otherKeyword");
   hasNot("val a = 1 and b = 2", "and:declarationKeyword");
   hasNot("datatype t = A and u = B", "and:declarationKeyword");
   hasNot("val f = fn x => x", "val:declarationKeyword", "fn:declarationKeyword");
@@ -363,7 +367,7 @@ test("extension: registers providers that return encoded tokens", () => {
   const custom = pkg.contributes.semanticTokenTypes.map((t) => t.id);
   const scoped = Object.keys(pkg.contributes.semanticTokenScopes[0].scopes);
   for (const t of TOKEN_TYPES) assert.ok(scoped.includes(t), `no scope for ${t}`);
-  for (const t of ["constructor", "exception", "punctuation", "typeOperator", "typeColon", "lambdaArrow", "docTag", "commentTag", "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword"]) assert.ok(custom.includes(t), `${t} not contributed`);
+  for (const t of ["constructor", "exception", "punctuation", "typeOperator", "typeColon", "lambdaArrow", "otherKeyword", "docTag", "commentTag", "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword"]) assert.ok(custom.includes(t), `${t} not contributed`);
 
   const text = "structure S = struct\n  fun f x = SOME x\nend\n";
   const doc = { uri: { toString: () => "file:///t.sml" }, version: 1, getText: () => text };

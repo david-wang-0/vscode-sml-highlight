@@ -12,7 +12,7 @@ const { lex, K } = require("./lexer.js");
 const TOKEN_TYPES = [
   "namespace", "type", "typeParameter", "function", "variable", "parameter", "property",
   "constructor", "exception", "operator", "punctuation", "typeOperator", "docTag", "commentTag",
-  "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword", "typeColon", "lambdaArrow",
+  "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword", "typeColon", "lambdaArrow", "otherKeyword",
 ];
 const TOKEN_MODIFIERS = ["declaration", "defaultLibrary"];
 
@@ -633,6 +633,10 @@ function classify(text) {
   markBasisValues(text, raw, sets);
   for (const t of toks) {
     if (t.k === K.KEYWORD && (t.text === "andalso" || t.text === "orelse")) raw.push({ s: t.s, e: t.e, type: "operator", mods: 2 });
+    // every other keyword (val, type, datatype, open, …); a token the pass gave already
+    // (the and of a fun, the of of a case) comes first after the stable sort and wins
+    else if (t.k === K.KEYWORD && !KEYWORD_TOKENS.has(t.text) && t.text !== "andalso" && t.text !== "orelse")
+      raw.push({ s: t.s, e: t.e, type: "otherKeyword", mods: 0 });
     if (t.k === K.KEYWORD && KEYWORD_TOKENS.has(t.text)) raw.push({ s: t.s, e: t.e, type: KEYWORD_TOKENS.get(t.text), mods: 0 });
   }
   raw.sort((a, b) => a.s - b.s);
