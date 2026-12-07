@@ -37,7 +37,7 @@ const BASIS_TYPES = new Set([
   "int", "word", "real", "char", "string", "bool", "unit", "exn", "substring", "order",
   "list", "option", "array", "vector", "ref",
 ]);
-// Values of the Basis top-level environment and the Basis structures: their uses get
+// Values of the Basis top-level environment: their uses get
 // defaultLibrary (unless the file binds the name itself). andalso and orelse join them.
 const BASIS_VALUES = new Set([
   "!", ":=", "@", "^", "*", "/", "+", "-", "<", ">", "<=", ">=", "=", "<>", "~",
@@ -592,23 +592,15 @@ function pass(text, toks, sets, emit) {
   }
 }
 
-// Uses of Basis values (not, +, print, List.map, …) get the defaultLibrary modifier: an
-// unqualified name unless the file binds it, a qualified one when its structure is a Basis
-// structure. Only the name is marked; the dot and the qualifier keep their tokens.
+// Uses of top-level Basis values (not, +, print, …) get the defaultLibrary modifier, unless the
+// file binds the name. Qualified names (List.map, Int.maxInt) are not marked.
 function markBasisValues(text, raw, sets) {
   for (const r of raw) {
     if (r.mods & 1) continue; // declarations
     if (r.type !== "function" && r.type !== "variable" && r.type !== "operator") continue;
     const name = text.slice(r.s, r.e);
-    let lib;
-    if (text[r.s - 1] === ".") {
-      let q = r.s - 1;
-      while (q > 0 && /[A-Za-z0-9_']/.test(text[q - 1])) q--;
-      lib = BASIS_STRUCTURES.has(text.slice(q, r.s - 1));
-    } else {
-      lib = BASIS_VALUES.has(name) && !sets.funs.has(name) && !sets.binders.has(name) && !sets.infixes.has(name);
-    }
-    if (lib) r.mods |= 2;
+    if (text[r.s - 1] === ".") continue; // qualified
+    if (BASIS_VALUES.has(name) && !sets.funs.has(name) && !sets.binders.has(name) && !sets.infixes.has(name)) r.mods |= 2;
   }
 }
 

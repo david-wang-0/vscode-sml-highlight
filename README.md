@@ -40,10 +40,9 @@ Plain JavaScript, no dependencies, no build step.
 
 Two kinds of keyword get a token of their own, so they can be coloured apart from the rest:
 `structure`, `struct`, `signature`, `sig` and `functor` (`moduleKeyword`), `eqtype` (`eqtypeKeyword`), and
-`if`, `then`, `else`, `let`, `in`, `end`, `case`, the `of` of a `case` and `where` (`controlKeyword`), and `fun` with the `and` that joins its mutually recursive functions (`declarationKeyword`). Uses of Basis values (`not`, `+`, `=` as equality, `print`, `!`, `:=`, and qualified names of a
-Basis structure such as `List.map`, `Int.toString`) carry the `defaultLibrary` modifier, as do
-`andalso` and `orelse` (as `operator`), unless the file binds the name itself; the dot and the
-qualifier are not marked. Other
+`if`, `then`, `else`, `let`, `in`, `end`, `case`, the `of` of a `case` and `where` (`controlKeyword`), and `fun` with the `and` that joins its mutually recursive functions (`declarationKeyword`). Uses of top-level Basis values (`not`, `+`, `=` as equality, `print`, `!`, `:=`) carry the
+`defaultLibrary` modifier, as do `andalso` and `orelse` (as `operator`), unless the file binds
+the name itself. Qualified names (`List.map`, `Int.maxInt`) are not marked. Other
 keywords, literals and comment text get no semantic token: Millet's grammar colours them.
 
 It is a state machine over a real SML lexer (nested comments, strings with escapes and
