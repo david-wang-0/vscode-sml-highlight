@@ -16,7 +16,9 @@
       { "id": "punctuation", "description": "Reserved punctuation: = in bindings, |, =>, ->, :, :>, #, _, ..." },
       { "id": "typeOperator", "superType": "operator", "description": "-> and * inside a type." },
       { "id": "docTag", "description": "The (*! doc-comment marker and Requires: / Ensures: labels." },
-      { "id": "commentTag", "description": "TODO, FIXME, XXX, NOTE inside a comment." }
+      { "id": "commentTag", "description": "TODO, FIXME, XXX, NOTE inside a comment." },
+      { "id": "moduleKeyword", "superType": "keyword", "description": "The keywords structure, struct and signature." },
+      { "id": "eqtypeKeyword", "superType": "keyword", "description": "The keyword eqtype." }
     ],
     "semanticTokenScopes": [
       {
@@ -35,7 +37,9 @@
           "punctuation": ["punctuation.separator.sml"],
           "typeOperator": ["keyword.operator.type.sml", "storage.type.function.arrow.sml"],
           "docTag": ["storage.type.class.jsdoc.sml", "storage.type.class.doc.sml"],
-          "commentTag": ["keyword.other.todo.sml", "keyword.codetag.notation.sml"]
+          "commentTag": ["keyword.other.todo.sml", "keyword.codetag.notation.sml"],
+          "moduleKeyword": ["keyword.other.module.sml", "storage.type.module.sml"],
+          "eqtypeKeyword": ["keyword.other.eqtype.sml", "storage.type.eqtype.sml"]
         }
       }
     ],

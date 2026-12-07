@@ -206,6 +206,16 @@ test("comments: doc marker, contract labels, TODO tags", () => {
   has("(* outer (*! inner *) *)", "(*!:docTag");
 });
 
+// ---- keyword tokens ----
+
+test("keywords: structure, struct, signature and eqtype get their own tokens", () => {
+  const src = "signature S = sig eqtype t type u end\nstructure A :> S = struct type t = int type u = t end";
+  has(src, "signature:moduleKeyword", "structure:moduleKeyword", "struct:moduleKeyword", "eqtype:eqtypeKeyword");
+  hasNot(src, "sig:moduleKeyword", "type:moduleKeyword", "end:moduleKeyword");
+  // a lone keyword too
+  has("structure", "structure:moduleKeyword");
+});
+
 // ---- robustness ----
 
 test("incomplete input never throws and stays valid", () => {
@@ -278,7 +288,7 @@ test("extension: registers providers that return encoded tokens", () => {
   const custom = pkg.contributes.semanticTokenTypes.map((t) => t.id);
   const scoped = Object.keys(pkg.contributes.semanticTokenScopes[0].scopes);
   for (const t of TOKEN_TYPES) assert.ok(scoped.includes(t), `no scope for ${t}`);
-  for (const t of ["constructor", "exception", "punctuation", "typeOperator", "docTag", "commentTag"]) assert.ok(custom.includes(t), `${t} not contributed`);
+  for (const t of ["constructor", "exception", "punctuation", "typeOperator", "docTag", "commentTag", "moduleKeyword", "eqtypeKeyword"]) assert.ok(custom.includes(t), `${t} not contributed`);
 
   const text = "structure S = struct\n  fun f x = SOME x\nend\n";
   const doc = { uri: { toString: () => "file:///t.sml" }, version: 1, getText: () => text };

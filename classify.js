@@ -12,6 +12,7 @@ const { lex, K } = require("./lexer.js");
 const TOKEN_TYPES = [
   "namespace", "type", "typeParameter", "function", "variable", "parameter", "property",
   "constructor", "exception", "operator", "punctuation", "typeOperator", "docTag", "commentTag",
+  "moduleKeyword", "eqtypeKeyword",
 ];
 const TOKEN_MODIFIERS = ["declaration", "defaultLibrary"];
 
@@ -20,6 +21,11 @@ const BASIS_CONSTRUCTORS = new Set(["SOME", "NONE", "LESS", "EQUAL", "GREATER", 
 const BASIS_EXCEPTIONS = new Set([
   "Bind", "Chr", "Div", "Domain", "Empty", "Fail", "Match", "Option", "Overflow", "Size",
   "Span", "Subscript", "Interrupt",
+]);
+// Keywords that get a token of their own (all other keywords keep Millet's colour).
+const KEYWORD_TOKENS = new Map([
+  ["structure", "moduleKeyword"], ["struct", "moduleKeyword"], ["signature", "moduleKeyword"],
+  ["eqtype", "eqtypeKeyword"],
 ]);
 const BASIS_INFIXES = new Set(["div", "mod", "o", "before"]);
 
@@ -564,6 +570,9 @@ function classify(text) {
     pass(text, toks, sets, raw);        // classify with it
   } catch (_) {
     raw = lexicalOnly(text, toks);      // never fail: fall back to spelling alone
+  }
+  for (const t of toks) {
+    if (t.k === K.KEYWORD && KEYWORD_TOKENS.has(t.text)) raw.push({ s: t.s, e: t.e, type: KEYWORD_TOKENS.get(t.text), mods: 0 });
   }
   raw.sort((a, b) => a.s - b.s);
   const starts = lineStarts(text);

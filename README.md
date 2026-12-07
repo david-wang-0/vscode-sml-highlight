@@ -38,7 +38,9 @@ Plain JavaScript, no dependencies, no build step.
    `Ensures:` (also in capitals) are `docTag`; `TODO`, `FIXME`, `XXX`, `NOTE` are
    `commentTag`. The rest of a comment gets no token and keeps Millet's comment colour.
 
-Keywords, literals and comment text get no semantic token: Millet's grammar colours them.
+Two kinds of keyword get a token of their own, so they can be coloured apart from the rest:
+`structure`, `struct` and `signature` (`moduleKeyword`) and `eqtype` (`eqtypeKeyword`). Other
+keywords, literals and comment text get no semantic token: Millet's grammar colours them.
 
 It is a state machine over a real SML lexer (nested comments, strings with escapes and
 `\ … \` gaps, character literals, every numeric form, long identifiers, type variables), not
@@ -67,6 +69,8 @@ without semantic-token rules colours them like the corresponding grammar tokens.
 | `typeOperator` | custom (`operator`) | `keyword.operator.type`, `storage.type.function.arrow` |
 | `docTag` | custom | `storage.type.class.jsdoc`, `storage.type.class.doc` |
 | `commentTag` | custom | `keyword.other.todo`, `keyword.codetag.notation` |
+| `moduleKeyword` | custom (`keyword`) | `keyword.other.module`, `storage.type.module` |
+| `eqtypeKeyword` | custom (`keyword`) | `keyword.other.eqtype`, `storage.type.eqtype` |
 
 Modifiers: `declaration` (defining occurrences), `defaultLibrary` (Basis constructors and
 exceptions). Every scope carries the `.sml` suffix in `package.json`.
@@ -101,6 +105,8 @@ Most themes colour the standard types. To change a colour or give the custom typ
       "typeOperator:sml": "#4EC9B0",
       "docTag:sml": { "foreground": "#569CD6", "bold": true },
       "commentTag:sml": { "foreground": "#FFCC00", "bold": true },
+      "moduleKeyword:sml": "#C586C0",
+      "eqtypeKeyword:sml": { "foreground": "#4EC9B0", "bold": true },
       "*.declaration:sml": { "bold": true }
     }
   }
