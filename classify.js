@@ -12,7 +12,7 @@ const { lex, K } = require("./lexer.js");
 const TOKEN_TYPES = [
   "namespace", "type", "typeParameter", "function", "variable", "parameter", "property",
   "constructor", "exception", "operator", "punctuation", "typeOperator", "docTag", "commentTag",
-  "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword", "typeColon",
+  "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword", "typeColon", "lambdaArrow",
 ];
 const TOKEN_MODIFIERS = ["declaration", "defaultLibrary"];
 
@@ -443,7 +443,7 @@ function pass(text, toks, sets, emit) {
       case M.MATCHPAT:
         if (isWord) { patternWord(t, j, st.kind === "fn" ? "parameter" : "variable", st.kind === "handle"); continue; }
         if (r === ":") { put(t.s, t.e, "typeColon", 0); enterType(st, -1); continue; }
-        if (r === "=>") { put(t.s, t.e, "punctuation", 0); if (depth === st.base) st = { mode: M.EXPR, base: depth }; continue; }
+        if (r === "=>") { put(t.s, t.e, st.kind === "fn" ? "lambdaArrow" : "punctuation", 0); if (depth === st.base) st = { mode: M.EXPR, base: depth }; continue; }
         if (r === "=") { put(t.s, t.e, "punctuation", 0); continue; }
         break;
       case M.TYPEHEAD:

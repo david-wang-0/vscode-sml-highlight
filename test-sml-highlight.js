@@ -188,7 +188,7 @@ test("punctuation vs operators", () => {
   has("val y = a div b mod c o d before e", "div:operator.defaultLibrary", "mod:operator.defaultLibrary", "o:operator.defaultLibrary", "before:operator.defaultLibrary");
   has("infix 4 <+> andThen\nval z = a <+> b andThen c", "<+>:operator.declaration", "andThen:operator.declaration",
     "<+>:operator", "andThen:operator");
-  has("fn x => x | _ => 0", "=>:punctuation", "|:punctuation", "_:punctuation");
+  has("fn x => x | _ => 0", "=>:lambdaArrow", "|:punctuation", "_:punctuation");
   has("val r = x + y - z := w", "+:operator.defaultLibrary", "-:operator.defaultLibrary", ":=:operator.defaultLibrary");
   has("val n = #lab {lab = 1, ...}", "#:punctuation", "...:punctuation");
   const names = tagged("val f : a -> b = g").filter((t) => t.startsWith("->:"));
@@ -281,7 +281,12 @@ test("keywords: structure, struct, signature and eqtype get their own tokens", (
   hasNot("val a = 1 and b = 2", "and:declarationKeyword");
   hasNot("datatype t = A and u = B", "and:declarationKeyword");
   hasNot("val f = fn x => x", "val:declarationKeyword", "fn:declarationKeyword");
-  has("val f = fn x => x", "fn:controlKeyword");
+  has("val f = fn x => x", "fn:controlKeyword", "=>:lambdaArrow");
+  has("val f = fn 0 => 1 | n => n", "=>:lambdaArrow");
+  hasNot("val f = fn 0 => 1 | n => n", "=>:punctuation");
+  has("val f = fn (x : int) => x", "=>:lambdaArrow");
+  has("val v = case x of 0 => 1 | _ => 2", "=>:punctuation");
+  hasNot("val v = case x of 0 => 1 | _ => 2", "=>:lambdaArrow");
   // a lone keyword too
   has("structure", "structure:moduleKeyword");
 });
@@ -358,7 +363,7 @@ test("extension: registers providers that return encoded tokens", () => {
   const custom = pkg.contributes.semanticTokenTypes.map((t) => t.id);
   const scoped = Object.keys(pkg.contributes.semanticTokenScopes[0].scopes);
   for (const t of TOKEN_TYPES) assert.ok(scoped.includes(t), `no scope for ${t}`);
-  for (const t of ["constructor", "exception", "punctuation", "typeOperator", "typeColon", "docTag", "commentTag", "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword"]) assert.ok(custom.includes(t), `${t} not contributed`);
+  for (const t of ["constructor", "exception", "punctuation", "typeOperator", "typeColon", "lambdaArrow", "docTag", "commentTag", "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword"]) assert.ok(custom.includes(t), `${t} not contributed`);
 
   const text = "structure S = struct\n  fun f x = SOME x\nend\n";
   const doc = { uri: { toString: () => "file:///t.sml" }, version: 1, getText: () => text };

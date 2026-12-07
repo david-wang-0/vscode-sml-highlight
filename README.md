@@ -77,6 +77,7 @@ without semantic-token rules colours them like the corresponding grammar tokens.
 | `moduleKeyword` | custom (`keyword`) | `keyword.other.module`, `storage.type.module` |
 | `eqtypeKeyword` | custom (`keyword`) | `keyword.other.eqtype`, `storage.type.eqtype` |
 | `controlKeyword` | custom (`keyword`) | `keyword.control` |
+| `lambdaArrow` | custom (`punctuation`) | `storage.type.function.arrow.lambda` |
 | `typeColon` | custom (`punctuation`) | `punctuation.separator.annotation` |
 | `declarationKeyword` | custom (`keyword`) | `keyword.other.fun`, `storage.type.function` |
 
