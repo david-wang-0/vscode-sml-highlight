@@ -240,6 +240,19 @@ test("basis values: not, operators, andalso, Basis structures and their function
   hasNot("val b = 1", "=:operator.defaultLibrary");
 });
 
+// ---- annotation colons ----
+
+test("colons: a type annotation's : is typeColon, a signature ascription's stays punctuation", () => {
+  has("val x : int = 1", "::typeColon");
+  has("fun f (x : int) : bool = true", "::typeColon");
+  has("val r : {a : int} = r", "::typeColon");
+  has("val y = (z : real)", "::typeColon");
+  has("signature S = sig val f : int -> int end", "::typeColon");
+  has("structure A : S = B", "::punctuation");
+  hasNot("structure A : S = B", "::typeColon");
+  has("structure A :> S = B", ":>:punctuation");
+});
+
 // ---- dots ----
 
 test("dots: a qualifier's dot belongs to the qualifier's token", () => {
@@ -344,7 +357,7 @@ test("extension: registers providers that return encoded tokens", () => {
   const custom = pkg.contributes.semanticTokenTypes.map((t) => t.id);
   const scoped = Object.keys(pkg.contributes.semanticTokenScopes[0].scopes);
   for (const t of TOKEN_TYPES) assert.ok(scoped.includes(t), `no scope for ${t}`);
-  for (const t of ["constructor", "exception", "punctuation", "typeOperator", "docTag", "commentTag", "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword"]) assert.ok(custom.includes(t), `${t} not contributed`);
+  for (const t of ["constructor", "exception", "punctuation", "typeOperator", "typeColon", "docTag", "commentTag", "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword"]) assert.ok(custom.includes(t), `${t} not contributed`);
 
   const text = "structure S = struct\n  fun f x = SOME x\nend\n";
   const doc = { uri: { toString: () => "file:///t.sml" }, version: 1, getText: () => text };

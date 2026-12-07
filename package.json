@@ -20,7 +20,8 @@
       { "id": "moduleKeyword", "superType": "keyword", "description": "The keywords structure, struct, signature, sig and functor." },
       { "id": "eqtypeKeyword", "superType": "keyword", "description": "The keyword eqtype." },
       { "id": "controlKeyword", "superType": "keyword", "description": "The keywords if, then, else, let, in, end, case, the of of a case, and where." },
-      { "id": "declarationKeyword", "superType": "keyword", "description": "The keyword fun, and the and between mutually recursive functions." }
+      { "id": "declarationKeyword", "superType": "keyword", "description": "The keyword fun, and the and between mutually recursive functions." },
+      { "id": "typeColon", "superType": "punctuation", "description": "The : of a type annotation (x : int, val f : t, {a : int})." }
     ],
     "semanticTokenScopes": [
       {
@@ -43,7 +44,8 @@
           "moduleKeyword": ["keyword.other.module.sml", "storage.type.module.sml"],
           "eqtypeKeyword": ["keyword.other.eqtype.sml", "storage.type.eqtype.sml"],
           "controlKeyword": ["keyword.control.sml"],
-          "declarationKeyword": ["keyword.other.fun.sml", "storage.type.function.sml"]
+          "declarationKeyword": ["keyword.other.fun.sml", "storage.type.function.sml"],
+          "typeColon": ["punctuation.separator.annotation.sml"]
         }
       }
     ],

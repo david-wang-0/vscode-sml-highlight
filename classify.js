@@ -12,7 +12,7 @@ const { lex, K } = require("./lexer.js");
 const TOKEN_TYPES = [
   "namespace", "type", "typeParameter", "function", "variable", "parameter", "property",
   "constructor", "exception", "operator", "punctuation", "typeOperator", "docTag", "commentTag",
-  "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword",
+  "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword", "typeColon",
 ];
 const TOKEN_MODIFIERS = ["declaration", "defaultLibrary"];
 
@@ -326,7 +326,7 @@ function pass(text, toks, sets, emit) {
           }
           return true;
         }
-        if (t.text === ":" && depth > ty.depth) { put(t.s, t.e, "punctuation", 0); return true; }
+        if (t.text === ":" && depth > ty.depth) { put(t.s, t.e, "typeColon", 0); return true; }
         return false;
       case K.PUNCT:
         if (t.text === "(" || t.text === "{" || t.text === "[") { openDepth(t.text); return true; }
@@ -401,7 +401,7 @@ function pass(text, toks, sets, emit) {
           continue;
         }
         if (r === ":") {
-          put(t.s, t.e, "punctuation", 0);
+          put(t.s, t.e, "typeColon", 0);
           const single = depth === st.base && st.binders === 1;
           enterType(st, single ? st.first : -1, single ? st.firstName : null);
           continue;
@@ -437,12 +437,12 @@ function pass(text, toks, sets, emit) {
         break;
       case M.FUNHEAD:
         if (isWord) { patternWord(t, j, "parameter", false); continue; }
-        if (r === ":") { put(t.s, t.e, "punctuation", 0); enterType(st, -1); continue; }
+        if (r === ":") { put(t.s, t.e, "typeColon", 0); enterType(st, -1); continue; }
         if (r === "=") { put(t.s, t.e, "punctuation", 0); if (depth === st.base) st = { mode: M.EXPR, base: depth }; continue; }
         break;
       case M.MATCHPAT:
         if (isWord) { patternWord(t, j, st.kind === "fn" ? "parameter" : "variable", st.kind === "handle"); continue; }
-        if (r === ":") { put(t.s, t.e, "punctuation", 0); enterType(st, -1); continue; }
+        if (r === ":") { put(t.s, t.e, "typeColon", 0); enterType(st, -1); continue; }
         if (r === "=>") { put(t.s, t.e, "punctuation", 0); if (depth === st.base) st = { mode: M.EXPR, base: depth }; continue; }
         if (r === "=") { put(t.s, t.e, "punctuation", 0); continue; }
         break;
@@ -582,7 +582,7 @@ function pass(text, toks, sets, emit) {
           else if (declKind[depth] === "fun") st = { mode: M.FUNNAME, base: depth };
           continue;
         case ":": case ":>":
-          put(t.s, t.e, "punctuation", 0);
+          put(t.s, t.e, "typeColon", 0);
           enterType({ mode: M.EXPR, base: depth }, -1);
           continue;
         case "#": put(t.s, t.e, "punctuation", 0); afterHash = true; continue;
