@@ -28,7 +28,7 @@ const KEYWORD_TOKENS = new Map([
   ["sig", "moduleKeyword"], ["functor", "moduleKeyword"],
   ["eqtype", "eqtypeKeyword"],
   ["if", "controlKeyword"], ["then", "controlKeyword"], ["else", "controlKeyword"],
-  ["let", "controlKeyword"],
+  ["let", "controlKeyword"], ["in", "controlKeyword"],
   ["fun", "declarationKeyword"],
 ]);
 const BASIS_INFIXES = new Set(["div", "mod", "o", "before"]);

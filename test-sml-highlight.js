@@ -216,7 +216,8 @@ test("keywords: structure, struct, signature and eqtype get their own tokens", (
   hasNot(src, "type:moduleKeyword", "end:moduleKeyword");
   has("val x = if a then b else c", "if:controlKeyword", "then:controlKeyword", "else:controlKeyword");
   has("val y = let val z = 1 in z end", "let:controlKeyword");
-  hasNot("val y = let val z = 1 in z end", "in:controlKeyword", "end:controlKeyword");
+  has("val y = let val z = 1 in z end", "in:controlKeyword");
+  hasNot("val y = let val z = 1 in z end", "end:controlKeyword");
   has("fun f x = x", "fun:declarationKeyword");
   hasNot("val f = fn x => x", "val:declarationKeyword", "fn:declarationKeyword");
   // a lone keyword too

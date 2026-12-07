@@ -40,7 +40,7 @@ Plain JavaScript, no dependencies, no build step.
 
 Two kinds of keyword get a token of their own, so they can be coloured apart from the rest:
 `structure`, `struct`, `signature`, `sig` and `functor` (`moduleKeyword`), `eqtype` (`eqtypeKeyword`), and
-`if`, `then`, `else` and `let` (`controlKeyword`), and `fun` (`declarationKeyword`). Other
+`if`, `then`, `else`, `let` and `in` (`controlKeyword`), and `fun` (`declarationKeyword`). Other
 keywords, literals and comment text get no semantic token: Millet's grammar colours them.
 
 It is a state machine over a real SML lexer (nested comments, strings with escapes and
