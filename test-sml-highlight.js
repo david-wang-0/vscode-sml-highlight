@@ -154,11 +154,11 @@ test("names: record labels and selectors", () => {
 
 test("types: annotations and specs", () => {
   has("val f : int list -> 'a option = g",
-    "f:function.declaration", "int:type", "list:type", "->:typeOperator", "'a:typeParameter", "option:type");
-  has("fun h (x : int * real) : bool = true", "int:type", "*:typeOperator", "real:type", "bool:type", "x:parameter.declaration");
+    "f:function.declaration", "int:type.defaultLibrary", "list:type", "->:typeOperator", "'a:typeParameter", "option:type");
+  has("fun h (x : int * real) : bool = true", "int:type.defaultLibrary", "*:typeOperator", "real:type.defaultLibrary", "bool:type.defaultLibrary", "x:parameter.declaration");
   has("signature S = sig val size : t -> int\n type t\n eqtype u end",
-    "size:function.declaration", "t:type", "int:type", "t:type.declaration", "u:type.declaration");
-  has("val x : {a : int, b : real} = r", "a:property", "int:type", "b:property", "real:type");
+    "size:function.declaration", "t:type", "int:type.defaultLibrary", "t:type.declaration", "u:type.declaration");
+  has("val x : {a : int, b : real} = r", "a:property", "int:type.defaultLibrary", "b:property", "real:type.defaultLibrary");
 });
 
 test("types: datatype of, withtype, where type, sharing", () => {
@@ -166,17 +166,17 @@ test("types: datatype of, withtype, where type, sharing", () => {
     "Leaf:constructor.declaration", "Node:constructor.declaration", "tree:type", "*:typeOperator",
     "forest:type.declaration", "list:type");
   has("structure M : ORD_MAP where type Key.ord_key = string = RedBlackMapFn (K)",
-    "ORD_MAP:namespace", "Key:namespace", "ord_key:type", "string:type");
+    "ORD_MAP:namespace", "Key:namespace", "ord_key:type", "string:type.defaultLibrary");
   has("datatype t = datatype Other.t", "Other:namespace");
-  has("exception E of int * string", "int:type", "*:typeOperator", "string:type");
+  has("exception E of int * string", "int:type.defaultLibrary", "*:typeOperator", "string:type.defaultLibrary");
 });
 
 test("types: the type ends at its delimiter", () => {
   // `y` after the closing paren is a parameter again, not a type
-  has("fun f (x : int) y = y", "int:type", "y:parameter.declaration");
+  has("fun f (x : int) y = y", "int:type.defaultLibrary", "y:parameter.declaration");
   // `=` ends the return type; `*` after it is multiplication again
   has("fun sq (x : int) : int = x * x", "*:operator");
-  has("val p = (1 : int, 2)", "int:type");
+  has("val p = (1 : int, 2)", "int:type.defaultLibrary");
   // case expression after a constraint
   has("val r = (e : int) handle E => 0", "E:exception");
 });
@@ -206,10 +206,19 @@ test("comments: doc marker, contract labels, TODO tags", () => {
   has("(* outer (*! inner *) *)", "(*!:docTag");
 });
 
+// ---- primitive types ----
+
+test("types: primitives carry defaultLibrary, others do not", () => {
+  has("val f : int * string -> Word8.word list", "int:type.defaultLibrary", "string:type.defaultLibrary", "word:type.defaultLibrary", "list:type");
+  has("type key = int", "key:type.declaration", "int:type.defaultLibrary");
+  hasNot("type key = int", "key:type.defaultLibrary");
+});
+
 // ---- keyword tokens ----
 
 test("keywords: structure, struct, signature and eqtype get their own tokens", () => {
   const src = "signature S = sig eqtype t type u end\nstructure A :> S = struct type t = int type u = t end";
+  has("signature S = sig type t end where type t = int", "where:controlKeyword");
   has(src, "signature:moduleKeyword", "structure:moduleKeyword", "struct:moduleKeyword", "eqtype:eqtypeKeyword");
   has(src, "sig:moduleKeyword");
   has("functor F (X : S) = struct end", "functor:moduleKeyword");

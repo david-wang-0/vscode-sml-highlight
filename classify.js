@@ -28,9 +28,11 @@ const KEYWORD_TOKENS = new Map([
   ["sig", "moduleKeyword"], ["functor", "moduleKeyword"],
   ["eqtype", "eqtypeKeyword"],
   ["if", "controlKeyword"], ["then", "controlKeyword"], ["else", "controlKeyword"],
-  ["let", "controlKeyword"], ["in", "controlKeyword"], ["end", "controlKeyword"], ["case", "controlKeyword"],
+  ["let", "controlKeyword"], ["in", "controlKeyword"], ["end", "controlKeyword"], ["case", "controlKeyword"], ["where", "controlKeyword"],
   ["fun", "declarationKeyword"],
 ]);
+// Primitive types of the Basis (also as Int64.int, Word8.word, …): `type` with defaultLibrary.
+const PRIMITIVE_TYPES = new Set(["int", "word", "real", "char", "string", "bool", "unit", "exn", "substring", "order"]);
 const BASIS_INFIXES = new Set(["div", "mod", "o", "before"]);
 
 // Modes of the state machine.
@@ -99,6 +101,7 @@ function pass(text, toks, sets, emit) {
     return out.length - 1;
   }
   function putWord(t, type, mods) {
+    if (type === "type" && !(mods & DECL) && PRIMITIVE_TYPES.has(lastName(t))) mods |= LIB;
     // Long identifier: qualifier parts are namespaces, the last part gets `type`.
     if (t.parts) {
       for (let p = 0; p < t.parts.length - 1; p++) put(t.parts[p][0], t.parts[p][1], "namespace", 0);

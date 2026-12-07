@@ -40,7 +40,7 @@ Plain JavaScript, no dependencies, no build step.
 
 Two kinds of keyword get a token of their own, so they can be coloured apart from the rest:
 `structure`, `struct`, `signature`, `sig` and `functor` (`moduleKeyword`), `eqtype` (`eqtypeKeyword`), and
-`if`, `then`, `else`, `let`, `in`, `end`, `case` and the `of` of a `case` (`controlKeyword`), and `fun` with the `and` that joins its mutually recursive functions (`declarationKeyword`). Other
+`if`, `then`, `else`, `let`, `in`, `end`, `case`, the `of` of a `case` and `where` (`controlKeyword`), and `fun` with the `and` that joins its mutually recursive functions (`declarationKeyword`). Other
 keywords, literals and comment text get no semantic token: Millet's grammar colours them.
 
 It is a state machine over a real SML lexer (nested comments, strings with escapes and
@@ -57,7 +57,7 @@ without semantic-token rules colours them like the corresponding grammar tokens.
 | Token type | Standard or custom (super type) | TextMate scopes |
 |---|---|---|
 | `namespace` | standard | `entity.name.namespace`, `entity.name.type.module` |
-| `type` | standard | `entity.name.type`, `support.type` |
+| `type` (primitive types `int`, `word`, `real`, `char`, `string`, `bool`, `unit`, `exn`, `substring`, `order` also `defaultLibrary`) | standard | `entity.name.type`, `support.type` |
 | `typeParameter` | standard | `entity.name.type.parameter` |
 | `function` | standard | `entity.name.function` |
 | `variable` | standard | `variable.other.readwrite` |
