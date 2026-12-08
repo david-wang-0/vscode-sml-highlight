@@ -146,7 +146,9 @@ test("names: case alternatives do not restart fun clauses", () => {
 
 test("names: record labels and selectors", () => {
   has("val r = {name = \"x\", age = 3}", "name:property", "age:property");
-  has("val n = #name r", "#:punctuation", "name:property");
+  has("val n = #name r", "#:recordSelector", "name:recordSelector");
+  has("val m = #1 p + # lab q", "#:recordSelector", "1:recordSelector", "lab:recordSelector");
+  hasNot("val n = #name r", "#:punctuation", "name:property");
   has("fun g {a = x, b} = x", "a:property", "x:parameter.declaration", "b:parameter.declaration");
 });
 
@@ -190,7 +192,7 @@ test("punctuation vs operators", () => {
     "<+>:operator", "andThen:operator");
   has("fn x => x | _ => 0", "=>:lambdaArrow", "|:punctuation", "_:punctuation");
   has("val r = x + y - z := w", "+:operator.defaultLibrary", "-:operator.defaultLibrary", ":=:operator.defaultLibrary");
-  has("val n = #lab {lab = 1, ...}", "#:punctuation", "...:punctuation");
+  has("val n = #lab {lab = 1, ...}", "#:recordSelector", "lab:property", "...:punctuation");
   const names = tagged("val f : a -> b = g").filter((t) => t.startsWith("->:"));
   assert.deepStrictEqual(names, ["->:typeOperator"]);
 });

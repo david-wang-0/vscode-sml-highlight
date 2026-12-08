@@ -13,6 +13,7 @@ const TOKEN_TYPES = [
   "namespace", "type", "typeParameter", "function", "variable", "parameter", "property",
   "constructor", "exception", "operator", "punctuation", "typeOperator", "docTag", "commentTag",
   "moduleKeyword", "eqtypeKeyword", "controlKeyword", "declarationKeyword", "typeColon", "lambdaArrow", "otherKeyword",
+  "recordSelector",
 ];
 const TOKEN_MODIFIERS = ["declaration", "defaultLibrary"];
 
@@ -366,7 +367,7 @@ function pass(text, toks, sets, emit) {
     }
 
     const hash = afterHash; afterHash = false;
-    if (hash && (t.k === K.ID || t.k === K.NUMBER)) { if (t.k === K.ID) put(t.s, t.e, "property", 0); continue; }
+    if (hash && (t.k === K.ID || t.k === K.NUMBER)) { put(t.s, t.e, "recordSelector", 0); continue; }
 
     if (t.k === K.KEYWORD) {
       if (t.text === "of" && (st.mode === M.CONAFTER || st.mode === M.EXNAFTER)) { enterType(st, -1); continue; }
@@ -585,7 +586,7 @@ function pass(text, toks, sets, emit) {
           put(t.s, t.e, "typeColon", 0);
           enterType({ mode: M.EXPR, base: depth }, -1);
           continue;
-        case "#": put(t.s, t.e, "punctuation", 0); afterHash = true; continue;
+        case "#": put(t.s, t.e, "recordSelector", 0); afterHash = true; continue;
         default: put(t.s, t.e, "punctuation", 0); continue; // => -> _ ...
       }
     }

@@ -23,6 +23,7 @@
       { "id": "declarationKeyword", "superType": "keyword", "description": "The keywords fun and fn, and the and between mutually recursive functions." },
       { "id": "otherKeyword", "superType": "keyword", "description": "Every keyword without a token of its own (val, type, datatype, open, local, …)." },
       { "id": "lambdaArrow", "superType": "punctuation", "description": "The => of an fn." },
+      { "id": "recordSelector", "superType": "property", "description": "A record selector: the # and the label of #lab or #1." },
       { "id": "typeColon", "superType": "punctuation", "description": "The : of a type annotation (x : int, val f : t, {a : int})." }
     ],
     "semanticTokenScopes": [
@@ -36,6 +37,7 @@
           "variable": ["variable.other.readwrite.sml"],
           "parameter": ["variable.parameter.sml"],
           "property": ["variable.other.property.sml"],
+          "recordSelector": ["variable.other.property.selector.sml", "entity.name.function.selector.sml"],
           "constructor": ["variable.other.enummember.sml", "constant.other.sml"],
           "exception": ["entity.name.type.class.exception.sml", "support.class.sml"],
           "operator": ["keyword.operator.sml"],

@@ -24,14 +24,14 @@ Plain JavaScript, no dependencies, no build step.
    type is an arrow), `parameter` for the arguments of a `fun` clause or an `fn`. Uses: a name
    the file declares with `fun` is a `function` (unless the file also binds the name as a
    value); otherwise the head of an application (`f x`) is a `function`, anything else a
-   `variable`. Record labels (`{a = 1}`, `#lab`) are `property`. `it` is a plain identifier.
+   `variable`. Record labels (`{a = 1}`, `{a : int}`) are `property`; a record selector (`#lab`, `#1`), the `#` and the label both, is `recordSelector`. `it` is a plain identifier.
 2. **Type positions.** After `:` and `:>` up to the end of the type, the right-hand side of
    `type` / `eqtype` / `withtype` / `where type`, the argument of `of` in `datatype` and
    `exception`, `val x : τ` specs in signatures: type constructors as `type`, type variables
    as `typeParameter`, `->` and `*` as `typeOperator`. A type ends at `=`, `|`, `=>`, `;`, a
    reserved word, or a `)` `]` `}` `,` that closes a bracket opened before it.
 3. **Punctuation against operators.** Reserved punctuation (`=` in a binding, `|`, `=>`, `->`,
-   `:`, `:>`, `#`, `_`, `...`) is `punctuation`; user operators and alphanumeric infixes
+   `:`, `:>`, `_`, `...`) is `punctuation`; user operators and alphanumeric infixes
    (`+`, `@`, `:=`, `div`, `mod`, `o`, `before`, anything declared `infix`/`infixr` in the
    file) are `operator`, as is `=` used as equality.
 4. **Comment conventions.** The doc-comment marker `(*!` and the contract labels `Requires:` /
@@ -80,6 +80,7 @@ without semantic-token rules colours them like the corresponding grammar tokens.
 | `lambdaArrow` | custom (`punctuation`) | `storage.type.function.arrow.lambda` |
 | `typeColon` | custom (`punctuation`) | `punctuation.separator.annotation` |
 | `declarationKeyword` | custom (`keyword`) | `keyword.other.fun`, `storage.type.function` |
+| `recordSelector` | custom (`property`) | `variable.other.property.selector`, `entity.name.function.selector` |
 
 Modifiers: `declaration` (defining occurrences), `defaultLibrary` (Basis constructors and
 exceptions). Every scope carries the `.sml` suffix in `package.json`.
@@ -121,6 +122,7 @@ Most themes colour the standard types. To change a colour or give the custom typ
       "eqtypeKeyword:sml": { "foreground": "#4EC9B0", "bold": true },
       "controlKeyword:sml": "#C586C0",
       "declarationKeyword:sml": "#C586C0",
+      "recordSelector:sml": "#DCDCAA",
       "*.declaration:sml": { "bold": true }
     }
   }
