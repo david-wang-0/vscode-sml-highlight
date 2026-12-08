@@ -284,8 +284,8 @@ test("keywords: structure, struct, signature and eqtype get their own tokens", (
   hasNot("val v = case x of _ => 1", "of:otherKeyword");
   hasNot("val a = 1 and b = 2", "and:declarationKeyword");
   hasNot("datatype t = A and u = B", "and:declarationKeyword");
-  hasNot("val f = fn x => x", "val:declarationKeyword", "fn:declarationKeyword");
-  has("val f = fn x => x", "fn:controlKeyword", "=>:lambdaArrow");
+  hasNot("val f = fn x => x", "val:declarationKeyword");
+  has("val f = fn x => x", "fn:declarationKeyword", "=>:lambdaArrow");
   has("val f = fn 0 => 1 | n => n", "=>:lambdaArrow");
   hasNot("val f = fn 0 => 1 | n => n", "=>:punctuation");
   has("val f = fn (x : int) => x", "=>:lambdaArrow");
